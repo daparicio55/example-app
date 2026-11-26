@@ -1,8 +1,13 @@
 <?php
 
 namespace Database\Seeders;
-
 use App\Models\User;
+use Database\Seeders\UserSeeder;
+use Database\Seeders\CategoriaSeeder;
+use Database\Seeders\ClienteSeeder;
+use Database\Seeders\LibroSeeder;
+
+use Database\Seeders\AutoreSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +20,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            CategoriaSeeder::class,
+            ClienteSeeder::class,            
+            AutoreSeeder::class,
+            UserSeeder::class,
+            LibroSeeder::class,
         ]);
+
+        
     }
 }

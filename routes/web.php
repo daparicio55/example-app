@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\LibroController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\PrestamoController;
 
 Route::get('/', function () {
     return view('inicio');
@@ -15,4 +16,6 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('libros',LibroController::class)->names('libros');
     Route::resource('categorias',CategoriaController::class)->names('categorias');
+
+    Route::resource('prestamos', PrestamoController::class)->names('prestamos');
 });
