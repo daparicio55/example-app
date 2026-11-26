@@ -29,7 +29,8 @@
                 <span class="text-red-500 text-sm">{{ $message }}</span>
             @enderror
         </div>
-        <div class="col-span-4 grid grid-cols-4">
+
+        <div class="col-span-4 grid grid-cols-4" x-data='{libros: @json($libros) }' x-init="console.log(libros)">
             <div class="flex flex-col col-span-3">
                 <label>Libros</label>
                 <select class="border border-gray-300 rounded px-2 py-1">
