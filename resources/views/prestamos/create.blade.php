@@ -1,13 +1,53 @@
 @extends('layouts.main')
-@section('subtitulo','Nuevo Prestamo')
+@section('subtitulo', 'Nuevo Prestamo')
 @section('boton-crear')
     <a href="{{ route('prestamos.index') }}" class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-500">
         <i class="fa-solid fa-arrow-left"></i> Regresar
     </a>
 @endsection
 @section('contenido')
-    <form action="{{ route('prestamos.store') }}" method="post" class="grid grid-cols-2 gap-4">
+    <form action="{{ route('prestamos.store') }}" method="post" class="grid grid-cols-4 gap-4">
         @csrf
+        <div class="flex flex-col col-span-3">
+            <label>Cliente</label>
+            <select name="cliente_id" class="border border-gray-300 rounded px-2 py-1">
+                <option value="">Seleccione un cliente</option>
+                @foreach ($clientes as $cliente)
+                    <option value="{{ $cliente->id }}" @if (old('cliente_id') == $cliente->id) selected @endif>
+                        {{ $cliente->nombre }}</option>
+                @endforeach
+            </select>
+            @error('cliente_id')
+                <span class="text-red-500 text-sm">{{ $message }}</span>
+            @enderror
+        </div>
+        <div class="flex flex-col">
+            <label>Fecha Prestamo</label>
+            <input type="date" name="fecha_prestamo" class="border border-gray-300 rounded px-2 py-1"
+                value="{{ old('fecha_prestamo') }}" />
+            @error('fecha_prestamo')
+                <span class="text-red-500 text-sm">{{ $message }}</span>
+            @enderror
+        </div>
+        <div class="col-span-4 grid grid-cols-4">
+            <div class="flex flex-col col-span-3">
+                <label>Libros</label>
+                <select class="border border-gray-300 rounded px-2 py-1">
+                    <option value="">Seleccione un libro</option>
+                    @foreach ($libros as $libro )
+                        <option value="{{ $libro->id }}" @if (old('libro_id') == $libro->id) selected @endif>
+                            {{ $libro->titulo }} - {{ $libro->autore->nombre }} - {{ $libro->categoria->nombre }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="flex items-end justify-center">
+                <button type="button" class="bg-blue-500 rounded px-3 py-1">Agregar</button>
+            </div>
+        </div>
+
+
+
         {{-- <div class="flex flex-col">
             <label>Titulo</label>
             <input type="text" name="titulo" class="border border-gray-300 rounded px-2 py-1" value="{{ old('titulo') }}"/>
@@ -40,8 +80,8 @@
             <label>Categoria</label>
             <select name="categoria_id" class="border border-gray-300 rounded px-2 py-1">
                 <option value="">Seleccione una categoria</option>
-                @foreach($categorias as $categoria)
-                    <option value="{{ $categoria->id }}" @if(old('categoria_id') == $categoria->id) selected @endif>{{ $categoria->nombre }}</option>
+                @foreach ($categorias as $categoria)
+                    <option value="{{ $categoria->id }}" @if (old('categoria_id') == $categoria->id) selected @endif>{{ $categoria->nombre }}</option>
                 @endforeach
             </select>
             @error('categoria_id')
@@ -52,8 +92,8 @@
             <label>Autor</label>
             <select name="autore_id" class="border border-gray-300 rounded px-2 py-1">
                 <option value="">Seleccione un autor</option>
-                @foreach($autores as $autore)
-                    <option value="{{ $autore->id }}" @if(old('autore_id') == $autore->id) selected @endif>{{ $autore->nombre }}</option>
+                @foreach ($autores as $autore)
+                    <option value="{{ $autore->id }}" @if (old('autore_id') == $autore->id) selected @endif>{{ $autore->nombre }}</option>
                 @endforeach
             </select>
             @error('autore_id')

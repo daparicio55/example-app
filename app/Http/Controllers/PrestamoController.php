@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Cliente;
+use App\Models\Libro;
 
 class PrestamoController extends Controller
 {
@@ -13,7 +15,9 @@ class PrestamoController extends Controller
 
     public function create()
     {
-        return view('prestamos.create');
+        $libros = Libro::get();
+        $clientes = Cliente::get();
+        return view('prestamos.create',compact('clientes','libros'));
     }
     
     public function store(Request $request)
