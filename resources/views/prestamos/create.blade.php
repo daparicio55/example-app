@@ -30,10 +30,10 @@
             @enderror
         </div>
 
-        <div class="col-span-4 grid grid-cols-4" x-data='{libros: @json($libros) }' x-init="console.log(libros)">
+        <div class="col-span-4 grid grid-cols-4" x-data='{libros: @json($libros), libroSeleccionado: null, librosSeleccionados : [] }' x-init="console.log(libros)">
             <div class="flex flex-col col-span-3">
                 <label>Libros</label>
-                <select class="border border-gray-300 rounded px-2 py-1">
+                <select class="border border-gray-300 rounded px-2 py-1" x-model="libroSeleccionado">
                     <option value="">Seleccione un libro</option>
                     @foreach ($libros as $libro )
                         <option value="{{ $libro->id }}" @if (old('libro_id') == $libro->id) selected @endif>
@@ -43,7 +43,35 @@
                 </select>
             </div>
             <div class="flex items-end justify-center">
-                <button type="button" class="bg-blue-500 rounded px-3 py-1">Agregar</button>
+                <button type="button" class="bg-blue-500 rounded px-3 py-1" x-on:click="librosSeleccionados.push(libros.find(l => l.id == libroSeleccionado)); console.log(librosSeleccionados)">Agregar</button>
+            </div>
+            <div class="col-span-4 mt-5">
+                <table class="border border-gray-300 w-full">
+                    <thead>
+                        <tr>
+                            <th class="border border-gray-300 px-2 py-1">Titulo</th>
+                            <th class="border border-gray-300 px-2 py-1">Autor</th>
+                            <th class="border border-gray-300 px-2 py-1">Categoria</th>
+                            <th class="border border-gray-300 px-2 py-1">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template x-for="li in librosSeleccionados" :key="li.id">
+                            <tr>
+                                <td class="border border-gray-300 px-2 py-1">
+                                    <span x-text="li.titulo"></span>
+                                </td>
+                                <td class="border border-gray-300 px-2 py-1">
+                                     <span x-text="li.autore.nombre"></span>
+                                </td>
+                                <td class="border border-gray-300 px-2 py-1">
+                                    <span x-text="li.categoria.nombre"></span>
+                                </td>
+                                <td class="border border-gray-300 px-2 py-1"></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
             </div>
         </div>
 

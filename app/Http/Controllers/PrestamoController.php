@@ -15,7 +15,7 @@ class PrestamoController extends Controller
 
     public function create()
     {
-        $libros = Libro::get();
+        $libros = Libro::with(['autore', 'categoria'])->get();
         $clientes = Cliente::get();
         return view('prestamos.create',compact('clientes','libros'));
     }
