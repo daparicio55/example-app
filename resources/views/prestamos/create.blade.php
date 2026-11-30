@@ -56,7 +56,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <template x-for="li in librosSeleccionados" :key="li.id">
+                        <template x-for="(li,index) in librosSeleccionados" :key="li.id">
                             <tr>
                                 <td class="border border-gray-300 px-2 py-1">
                                     <span x-text="li.titulo"></span>
@@ -67,7 +67,12 @@
                                 <td class="border border-gray-300 px-2 py-1">
                                     <span x-text="li.categoria.nombre"></span>
                                 </td>
-                                <td class="border border-gray-300 px-2 py-1"></td>
+                                <td class="border border-gray-300 px-2 py-1">
+                                    <button type="button" class="bg-red-500 rounded px-3 py-1"
+                                        x-on:click="delete librosSeleccionados[index]">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </td>
                             </tr>
                         </template>
                     </tbody>
